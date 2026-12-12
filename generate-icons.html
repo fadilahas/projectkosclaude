@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KosKu — Pembuat ikon</title>
+<style>
+body{margin:0;padding:20px;font:16px/1.5 system-ui,sans-serif;background:#F5EFE6;color:#2B1E17}
+h1{font-size:20px;margin:0 0 4px}
+p{margin:0 0 16px;color:#55423A}
+button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#A8482A;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.card{background:#fff;border-radius:12px;padding:12px;text-align:center}
+.card img{max-width:96px;max-height:96px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px}
+.card b{display:block;margin:6px 0;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>Pembuat ikon KosKu</h1>
+<p>Klik <b>Buat &amp; unduh semua</b>, lalu unggah file hasilnya ke folder utama repo.</p>
+<button type="button" id="all">Buat &amp; unduh semua</button>
+<div class="grid" id="grid"></div>
+<script>
+
+var BG = '#A8482A';
+var GLYPH =
+  '<path d="M14 30 32 15l18 15" fill="none" stroke="#FBF3E8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<path d="M19 28v20h26V28" fill="none" stroke="#FBF3E8" stroke-width="4.4" stroke-linejoin="round"/>' +
+  '<path d="M28 48V37.5h8V48" fill="none" stroke="#FBF3E8" stroke-width="4" stroke-linejoin="round"/>' +
+  '<path d="M44.5 9.5c-6 .6-8.6 4.6-8 9.6 5.2-.2 8.6-3.8 8-9.6z" fill="#B9CB82"/>';
+
+function svgFor(job) {
+  var s = job.scale || 1;
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + job.size + '" height="' + job.size + '" viewBox="0 0 64 64">' +
+    '<rect width="64" height="64" rx="' + (job.rx || 0) + '" fill="' + BG + '"/>' +
+    '<g transform="translate(32 32) scale(' + s + ') translate(-32 -32)">' + GLYPH + '</g></svg>';
+}
+
+// ICO berisi satu gambar PNG (didukung semua browser modern).
+function buildIco(pngBytes, size) {
+  var head = new Uint8Array(22), dv = new DataView(head.buffer);
+  dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, 1, true);
+  head[6] = size; head[7] = size; head[8] = 0; head[9] = 0;
+  dv.setUint16(10, 1, true); dv.setUint16(12, 32, true);
+  dv.setUint32(14, pngBytes.length, true); dv.setUint32(18, 22, true);
+  var out = new Uint8Array(22 + pngBytes.length);
+  out.set(head, 0); out.set(pngBytes, 22);
+  return out;
+}
+
+
+var JOBS = [
+  { name: 'icon-192.png', size: 192, rx: 15 },
+  { name: 'icon-512.png', size: 512, rx: 15 },
+  { name: 'icon-maskable-512.png', size: 512, rx: 0, scale: 0.9 }, // area aman maskable
+  { name: 'apple-touch-icon.png', size: 180, rx: 0 },               // iOS: tanpa sudut transparan
+  { name: 'favicon.png', size: 32, rx: 15 },
+  { name: 'favicon.ico', size: 32, rx: 15, ico: true }
+];
+
+function toPng(job) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = c.height = job.size;
+      c.getContext('2d').drawImage(img, 0, 0, job.size, job.size);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('toBlob gagal')); }, 'image/png');
+    };
+    img.onerror = reject;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFor(job));
+  });
+}
+
+async function make(job) {
+  var blob = await toPng(job);
+  if (job.ico) {
+    var bytes = new Uint8Array(await blob.arrayBuffer());
+    blob = new Blob([buildIco(bytes, job.size)], { type: 'image/x-icon' });
+  }
+  return blob;
+}
+
+function save(blob, name) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+
+var grid = document.getElementById('grid');
+JOBS.forEach(function (job) {
+  var card = document.createElement('div'); card.className = 'card';
+  var img = document.createElement('img'); img.alt = job.name;
+  var b = document.createElement('b'); b.textContent = job.name;
+  var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Unduh';
+  btn.onclick = function () { make(job).then(function (bl) { save(bl, job.name); }); };
+  card.append(img, b, btn); grid.appendChild(card);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFor(job));
+});
+
+document.getElementById('all').onclick = async function () {
+  for (var i = 0; i < JOBS.length; i++) {
+    save(await make(JOBS[i]), JOBS[i].name);
+    await new Promise(function (r) { setTimeout(r, 400); });
+  }
+};
+</script>
+</body>
+</html>

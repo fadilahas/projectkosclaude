@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#A8482A">
+<meta name="robots" content="noindex">
+<title>KosKu — Halaman tidak ditemukan</title>
+<style>
+:root{--bg:#F5EFE6;--ink:#2B1E17;--mute:#6B5A4F;--pri:#A8482A;--on-pri:#FFF8F2}
+@media (prefers-color-scheme:dark){:root{--bg:#17110E;--ink:#F3E9DF;--mute:#B09D8F;--pri:#E07A52;--on-pri:#1E120C}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:360px;text-align:center}
+h1{font-size:44px;margin:0}
+h2{font-size:20px;margin:4px 0 8px}
+p{margin:0 0 20px;color:var(--mute)}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--pri);color:var(--on-pri);font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>404</h1>
+  <h2>Halaman tidak ditemukan</h2>
+  <p>Alamat yang kamu buka tidak ada. Kembali ke KosKu lewat tombol di bawah.</p>
+  <a id="home" href="/">Buka KosKu</a>
+</main>
+<script>
+/* Tombol beranda menyesuaikan diri:
+   - username.github.io/NAMA-REPO/...  -> /NAMA-REPO/
+   - domain sendiri atau repo username.github.io -> /
+   Kalau salah, isi BASE_OVERRIDE, mis. '/kosku/' atau '/'. */
+var BASE_OVERRIDE = null;
+(function () {
+  var home = document.getElementById('home');
+  function set(h) { home.setAttribute('href', h); }
+  if (BASE_OVERRIDE !== null) return set(BASE_OVERRIDE);
+  var seg = location.pathname.split('/')[1];
+  set(/\.github\.io$/.test(location.hostname) && seg ? '/' + seg + '/' : '/');
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+    navigator.serviceWorker.getRegistration()
+      .then(function (r) { if (r && r.scope) set(r.scope); })
+      .catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
