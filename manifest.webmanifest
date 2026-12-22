@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "KosKu Edisi 2 — Pengelola Kos & Kontrakan",
+  "name": "KosKu — Pengelola Kos & Kontrakan",
   "short_name": "KosKu",
   "description": "Kelola kos & kontrakan: denah kamar, penghuni, tagihan, meter listrik, kwitansi, dan laporan. Jalan tanpa internet.",
   "lang": "id",
@@ -34,6 +34,44 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hari ini",
+      "url": "./#/beranda",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tagihan",
+      "url": "./#/tagihan",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Catat meter",
+      "url": "./#/meter",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

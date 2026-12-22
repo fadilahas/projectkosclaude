@@ -1,8 +1,8 @@
-/* KosKu Edisi 2 — service worker
+/* KosKu — service worker
  * Naikkan VERSION setiap kali index.html (atau file lain) berubah. */
 'use strict';
 
-const VERSION = '2.0.0-1';
+const VERSION = '2.2.0-1';
 const PRECACHE = 'kosku-precache-' + VERSION;
 const RUNTIME = 'kosku-runtime-' + VERSION;
 const RUNTIME_MAX = 60;
@@ -16,7 +16,7 @@ const OFFLINE_URL = at('offline.html');
 const REQUIRED = ['index.html', 'offline.html', 'manifest.webmanifest'].map(at);
 // Opsional: kalau belum ada, instalasi tetap jalan.
 const OPTIONAL = [
-  'favicon.png', 'favicon.ico', 'icon-192.png', 'icon-512.png',
+  'favicon.svg', 'favicon.png', 'favicon.ico', 'icon-192.png', 'icon-512.png',
   'icon-maskable-512.png', 'apple-touch-icon.png'
 ].map(at);
 
