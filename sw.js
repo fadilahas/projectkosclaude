@@ -2,7 +2,7 @@
  * Naikkan VERSION setiap kali index.html (atau file lain) berubah. */
 'use strict';
 
-const VERSION = '2.2.0-1';
+const VERSION = '2.2.2-5';
 const PRECACHE = 'kosku-precache-' + VERSION;
 const RUNTIME = 'kosku-runtime-' + VERSION;
 const RUNTIME_MAX = 60;

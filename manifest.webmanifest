@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "KosKu — Pengelola Kos & Kontrakan",
+  "name": "KosKu",
   "short_name": "KosKu",
-  "description": "Kelola kos & kontrakan: denah kamar, penghuni, tagihan, meter listrik, kwitansi, dan laporan. Jalan tanpa internet.",
+  "description": "Manajemen Kos dan Kontrakan: denah kamar, penghuni, tagihan, meter listrik, kwitansi, dan laporan. Jalan tanpa internet.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#A8482A",
-  "background_color": "#F5EFE6",
+  "theme_color": "#FFFFFF",
+  "background_color": "#FFFFFF",
   "categories": [
     "business",
     "productivity"
